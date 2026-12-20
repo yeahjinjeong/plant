@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나는 어떤 식물일까?</title>
+<meta name="claude:search" content="식물의 특성으로 성격을 풀어주는 12문항 심리테스트 페이지. 질문에 답하면 선인장, 해바라기, 연꽃, 파리지옥, 수국, 클로버 등 16가지 중 하나의 식물 유형과 성격 해석, 강점, 주의점, 궁합을 보여준다. 짙은 숲색 배경에 화분 일러스트가 그려진 테스트잇 스타일의 성격 유형 테스트.">
+<meta name="description" content="식물의 특성으로 알아보는 나의 성격. 12문항으로 16가지 식물 유형 중 나와 닮은 식물을 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="나는 어떤 식물일까? 🌱 식물로 보는 성격 테스트">
+<meta property="og:description" content="선인장, 해바라기, 연꽃, 파리지옥… 16가지 식물 중 나와 닮은 식물은?">
+<!-- 배포 후 대표 이미지 주소로 바꿔 주세요 (1200x630 권장) -->
+<meta property="og:image" content="https://내도메인.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="intro" class="screen on">
+  <div class="hero">
+    <div class="wrap">
+      <h1>나는 어떤 식물일까?</h1>
+      <p class="lead">선인장은 가시로 자신을 지키고, 민들레는 바람을 타고 멀리 떠나요. 식물이 살아가는 방식으로 당신의 성격을 읽어 드릴게요.</p>
+      <button class="btn" id="start">테스트 시작하기</button>
+      <p class="meta">12문항 · 약 2분 · 16가지 식물 유형</p>
+    </div>
+    <div class="garden" id="garden"></div>
+    <div class="ground"></div>
+  </div>
+  <div class="wrap how">
+    <h3 style="font-size:22px;margin-bottom:8px">이렇게 진행돼요</h3>
+    <ol>
+      <li>일상 속 상황 12가지에 가장 가까운 답을 골라요.</li>
+      <li>답마다 어울리는 식물에 점수가 쌓여요.</li>
+      <li>가장 닮은 식물과, 그 식물의 특성으로 풀어낸 성격을 알려 드려요.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="wrap">
+    <div class="top">
+      <button class="back" id="back">이전</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <svg class="qsprout" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 78V40" stroke="#3f8f55" stroke-width="5" stroke-linecap="round"/><path d="M60 46C40 46 28 34 26 16c20 0 32 10 34 30z" fill="#5fb36f"/><path d="M60 40c4-20 18-30 36-30-2 20-16 30-36 30z" fill="#3f8f55"/></svg>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="head">
+    <div class="wrap">
+      <div id="rpic"></div>
+      <div id="rtag"></div>
+      <h1 id="rname"></h1>
+      <p id="rline"></p>
+    </div>
+  </div>
+  <div class="wrap body">
+    <div>
+      <h3>식물의 특성으로 본 나</h3>
+      <div id="rpairs"></div>
+    </div>
+    <div class="two">
+      <div class="box"><h3>이런 점이 빛나요</h3><ul id="rgood"></ul></div>
+      <div class="box"><h3>이건 조심해요</h3><ul id="rwatch"></ul></div>
+    </div>
+    <div class="tip" id="rtip"></div>
+    <div>
+      <h3>함께 심으면</h3>
+      <div class="two" id="rmates"></div>
+    </div>
+    <div>
+      <h3>나와 닮은 식물 순위</h3>
+      <div class="rows" id="rrank"></div>
+    </div>
+    <div>
+      <div class="acts">
+        <button class="btn" id="save">이미지 저장</button>
+        <button class="btn" id="share">결과 공유하기</button>
+      </div>
+      <div class="acts sns">
+        <button class="btn ghost" id="copy">링크 복사</button>
+        <a class="btn ghost" id="tw" target="_blank" rel="noopener">X(트위터)</a>
+        <a class="btn ghost" id="fb" target="_blank" rel="noopener">페이스북</a>
+        <button class="btn ghost" id="again">다시 해보기</button>
+      </div>
+      <p id="copied" aria-live="polite"></p>
+    </div>
+    <div>
+      <h3>다른 식물 유형 보기</h3>
+      <div class="all" id="all"></div>
+    </div>
+  </div>
+</section>
+
+<div id="card" aria-hidden="true"><div id="cpic"></div><div class="f" id="ctag">나와 가장 닮은 식물은</div><h2 id="cname"></h2><p class="l" id="cline"></p><ul id="cgood"></ul><div class="f">나는 어떤 식물일까? · 식물로 보는 성격 테스트</div></div>
+<div id="modal" role="dialog" aria-label="결과 이미지"><div><img id="mimg" alt="테스트 결과 이미지"><p>이미지를 길게 누르거나 우클릭해서 저장하세요.</p><button class="btn" id="mclose">닫기</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
